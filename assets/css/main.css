@@ -9,3 +9,34 @@ body {
   background-size: cover;
   background-position-x: 35%;
 }
+
+body {
+  cursor: pointer;
+}
+
+#player {
+  position: fixed;
+  inset: 0;
+  background: #000;
+  cursor: default;
+}
+
+#player iframe {
+  width: 100%;
+  height: calc(100% - 40px);
+  margin-top: 40px;
+  border: 0;
+}
+
+#close {
+  position: absolute;
+  top: 0;
+  right: 8px;
+  height: 40px;
+  background: none;
+  border: 0;
+  color: #fff;
+  font-size: 32px;
+  line-height: 1;
+  cursor: pointer;
+}
