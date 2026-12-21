@@ -124,11 +124,6 @@ courses:
         photo: stash
         alt: A square stack of four identical foil parcels on a plate, each with a blank tape label
         text: Your Git stashes, wrapped and labelled. Yours, from earlier.
-      - name: Journal CLI
-        url: https://github.com/lasagnapizza/journal-cli
-        photo: journalcli
-        alt: One breadstick lying flat near the bottom of an empty plate, like an underscore
-        text: The same journal, in a terminal. The cursor lies down.
       - name: Arch Mirror
         url: https://github.com/lasagnapizza/arch-mirror-sync
         photo: mirror
