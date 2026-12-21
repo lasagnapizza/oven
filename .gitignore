@@ -4,3 +4,5 @@ _site/
 .jekyll-metadata
 _data/places.yml
 .DS_Store
+_design/projects.md
+_design/menu/title-options.png
