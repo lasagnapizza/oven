@@ -1,0 +1,26 @@
+# The site on Render: built with Jekyll, served as plain files.
+services:
+  - type: web
+    name: lasagna-pizza
+    runtime: static
+    branch: master
+    buildCommand: bundle exec jekyll build
+    staticPublishPath: ./_site
+    # Render adds www.lasagna.pizza by itself and sends it here.
+    domains:
+      - lasagna.pizza
+    # The Matrix and fediverse servers live on their own hosts and are looked up
+    # at this address, so these paths are served from them.
+    routes:
+      - type: rewrite
+        source: /.well-known/matrix/*
+        destination: https://matrix.lasagna.pizza/.well-known/matrix/*
+      - type: rewrite
+        source: /.well-known/webfinger*
+        destination: https://social.lasagna.pizza/.well-known/webfinger*
+      - type: rewrite
+        source: /.well-known/host-meta*
+        destination: https://social.lasagna.pizza/.well-known/host-meta*
+      - type: rewrite
+        source: /.well-known/nodeinfo*
+        destination: https://social.lasagna.pizza/.well-known/nodeinfo*
