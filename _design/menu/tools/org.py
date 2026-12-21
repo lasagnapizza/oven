@@ -17,7 +17,9 @@ is rendered. Needs PyYAML and Pillow.
 What the layout leans on, measured on github.com/lasagnapizza in December 2026: the README
 sits in a box 846px wide on a desk, 654px on a small laptop and 292px on a phone, in 14px
 type. A photo in a table cell of its own gets squeezed to a few pixels on a phone, so in the
-rows the photo floats inside the cell that holds the text.
+rows the photo floats inside the cell that holds the text. A row's table is only as wide as
+its text unless the text cell asks for more: a width in pixels larger than the box makes it
+fill the box at every size (a percentage does not, on github.com).
 """
 import html, os, sys
 import yaml
@@ -36,6 +38,8 @@ BANNER_ALT = (
 # How wide each course's photo is shown, in pixels, and how many dishes go across.
 LARGE = {"photo": 230, "across": 3}
 ROWS = {"medium": 96, "small": 64}
+# Wider than the README box ever is, so a row's text cell stretches the table to the box.
+FILL = 900
 
 
 def esc(text):
@@ -79,7 +83,7 @@ def rows(dishes, first, width):
     for i, dish in enumerate(dishes, first):
         out += [
             "  <tr>",
-            '    <td width="100%">' + photo(dish, width, "left") + name(dish, i) + "<br>" + esc(dish["text"]) + "</td>",
+            '    <td width="%d">' % FILL + photo(dish, width, "left") + name(dish, i) + "<br>" + esc(dish["text"]) + "</td>",
             '    <td align="right"><b>' + price(dish) + "</b></td>",
             "  </tr>",
         ]
