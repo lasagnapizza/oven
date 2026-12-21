@@ -3,7 +3,7 @@
 {%- capture classes -%}dish{% if dish.gone %} dish--gone{% endif %}{%- endcapture -%}
 {%- capture photo -%}{{ dish.photo | prepend: "/assets/menu/" | relative_url }}{%- endcapture -%}
 {%- case include.size -%}
-  {%- when "large" -%}{%- assign sizes = "(min-width: 1180px) 300px, (min-width: 860px) 26vw, 37vw" -%}
+  {%- when "large" -%}{%- assign sizes = "(min-width: 1085px) 255px, (min-width: 892px) 24vw, 37vw" -%}
   {%- when "medium" -%}{%- assign sizes = "116px" -%}
   {%- else -%}{%- assign sizes = "88px" -%}
 {%- endcase -%}
