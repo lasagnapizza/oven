@@ -9,6 +9,11 @@ services:
     # Render adds www.lasagna.pizza by itself and sends it here.
     domains:
       - lasagna.pizza
+    # Browsers that have been here once come back over HTTPS without asking.
+    headers:
+      - path: /*
+        name: Strict-Transport-Security
+        value: max-age=31536000
     # The Matrix and fediverse servers live on their own hosts and are looked up
     # at this address, so these paths are served from them.
     routes:
