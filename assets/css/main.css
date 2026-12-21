@@ -432,7 +432,7 @@ a.dish:focus-visible {
   gap: 22px clamp(28px, 5vw, 56px);
 }
 
-/* Small: three across, a smaller photo and smaller caps. */
+/* Small: two across, a smaller photo and smaller caps. */
 
 .course--small .dishes {
   gap: 20px clamp(20px, 3vw, 34px);
@@ -482,12 +482,6 @@ a.dish:focus-visible {
 
 @container (min-width: 820px) {
   .course--large .dishes {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}
-
-@container (min-width: 1040px) {
-  .course--small .dishes {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
