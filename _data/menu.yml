@@ -1,0 +1,143 @@
+# The menu. A dish is a project, and its course says where the project lives:
+#
+#   Primi     it has a domain of its own
+#   Secondi   it is on a lasagna.pizza subdomain
+#   Contorni  it is only a repo
+#
+# Each dish: name, url, photo (a file in assets/menu, without extension), alt, text.
+# Optional: price (reads 0.00 when left out; M.P. for the ones that cost money),
+# gone: true (the name is struck through). A dish without a url is printed but is not a link.
+#
+# A new dish photo: same wording as _design/menu/tools/gen4.py, then two webp files,
+# 720px as <photo>.webp and 264px as <photo>-s.webp.
+
+# The dining room. It moves on to the next photo each time nobody is looking.
+room:
+  - photo: room
+    alt: An empty wood-panelled restaurant at night. One table in front, with a single slice on a plate that is pizza on top and lasagna underneath.
+    caption: Your table is ready. It has been ready for some time.
+  - photo: room2
+    alt: The same empty restaurant. The chair at the front table has been turned to face you and pulled out.
+    caption: Your chair has been pulled out for you.
+  - photo: room3
+    alt: The same empty restaurant. Every chair in the room now faces you.
+    caption: Everyone is glad you came back.
+
+courses:
+  - title: Primi
+    note: Each has an address of its own.
+    size: large
+    dishes:
+      - name: Siesta
+        url: https://usesiesta.com
+        photo: siesta
+        alt: A ravioli lying on a plate under a folded napkin, tucked in like a sleeper, its end resting on a smaller ravioli
+        text: Private AI from the Macs you already own. It steps aside when you sit back down.
+        price: M.P.
+      - name: WABridges
+        url: https://wabridges.com
+        photo: bridges
+        alt: Two plates side by side, joined by a small arched bridge built from dry pasta
+        text: Your WhatsApp number, served as a REST API. No approval needed.
+        price: M.P.
+      - name: Teresa
+        url: https://teresa.run
+        photo: teresa
+        alt: A closed bill folder on a plate with a blank receipt sticking out, beside three neat stacks of coins
+        text: Text her what you spent. She keeps the tab.
+      - name: Atiéndalo
+        url: https://atiendalo.com
+        photo: atiendalo
+        alt: A receipt spike standing in the middle of a plate with a thick stack of blank slips on it
+        text: Point of sale for shops that carry many brands. It answers in Spanish.
+        price: M.P.
+      - name: Dog API
+        url: https://dogapi.dog
+        photo: dog
+        alt: A place setting with a fork, a knife and a napkin, and a steel dog bowl full of kibble where the plate should be
+        text: Dog breeds and dog facts, as JSON. No key. Served in a bowl.
+      - name: Cloud IP Ranges
+        url: https://cloud-ip-ranges.com
+        photo: cloud
+        alt: A meringue shaped like a cloud on a plate, with a ruler laid beside it
+        text: The IP ranges of the big clouds, kept up to date. As txt, csv or json.
+      - name: Gemfile RSS
+        url: https://gemfile-rss.com
+        photo: gems
+        alt: Red gem-shaped candies in a straight row on a plate, the last one still in its wrapper
+        text: Hand it your Gemfile.lock. It tells you when a gem changes.
+      - name: Bramwell Reviews
+        url: https://bramwellreviews.com
+        photo: bramwell
+        alt: Four star-shaped cookies in a row on a plate, and half of a fifth
+        text: Lyle Bramwell reviews digital products. He does not round up.
+
+  - title: Secondi
+    note: Made and served in the house.
+    size: medium
+    dishes:
+      - name: Paste
+        url: https://paste.lasagna.pizza
+        photo: paste
+        alt: A plate holding a flat, perfectly rectangular sheet of tomato paste with one basil leaf in its centre
+        text: Like pastebin, but it renders. Served flat.
+      - name: Quotes
+        url: https://quotes.lasagna.pizza
+        photo: quotes
+        alt: A cracked fortune cookie on a plate with a blank paper slip far too long, trailing off the table
+        text: One cookie. Public and fast. It does not ask who you are.
+      - name: Chat
+        url: https://chat.lasagna.pizza
+        photo: chat
+        alt: Two paper cups on a plate joined by a string, like a tin can telephone
+        text: Table talk. Just type. The room hears it in real time. Behave.
+      - name: Journal
+        url: https://journal.lasagna.pizza
+        photo: journal
+        alt: One breadstick standing upright by itself in the middle of an empty plate
+        text: When you sit down, the cursor is already blinking.
+      - name: Mood
+        url: https://mood.lasagna.pizza
+        photo: mood
+        alt: Sugar cubes on a plate in a tidy grid like a calendar, each a different pale colour
+        text: One small square a day, the colour of how you feel.
+      - name: Beats
+        url: https://beats.lasagna.pizza
+        photo: beats
+        alt: Olives on a plate set out on a four by four grid with gaps, like the steps of a drum machine
+        text: A pocket drum machine. Sixteen steps. Share the beat.
+
+  - title: Contorni
+    note: To take away. Some assembly required.
+    size: small
+    dishes:
+      - name: Tangle Browser
+        url: https://github.com/lasagnapizza/tangle
+        photo: tangle
+        alt: A plate holding one single spaghetti noodle coiled in a spiral, one loop of it red, the end running off the plate
+        text: One noodle, never cut. It knows how it got to your plate.
+      - name: Markdown Reader
+        url: https://github.com/lasagnapizza/mdreader
+        photo: reader
+        alt: A bowl of alphabet soup whose letters float in straight even rows like lines of text
+        text: Alphabet soup, already in order. Not for stirring. You open it, you read it.
+      - name: Human Resources
+        url: https://github.com/lasagnapizza/claude-hr
+        photo: hr
+        alt: A service bell sitting in the middle of a plate
+        text: For complaints about the service. A grievance procedure for the machine.
+      - name: Lazystash
+        url: https://github.com/lasagnapizza/lazystash
+        photo: stash
+        alt: A square stack of four identical foil parcels on a plate, each with a blank tape label
+        text: Your Git stashes, wrapped and labelled. Yours, from earlier.
+      - name: Journal CLI
+        url: https://github.com/lasagnapizza/journal-cli
+        photo: journalcli
+        alt: One breadstick lying flat near the bottom of an empty plate, like an underscore
+        text: The same journal, in a terminal. The cursor lies down.
+      - name: Arch Mirror
+        url: https://github.com/lasagnapizza/arch-mirror-sync
+        photo: mirror
+        alt: A small round mirror lying in the middle of a plate, reflecting the flash
+        text: A mirror of Arch Linux that keeps itself in sync.
