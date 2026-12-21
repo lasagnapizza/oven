@@ -1,4 +1,4 @@
-{%- comment -%} One dish. Pass: dish, number, size (large, medium or small: how big its photo is shown). {%- endcomment -%}
+{%- comment -%} One dish. Pass: dish, size (large, medium or small: how big its photo is shown). {%- endcomment -%}
 {%- assign dish = include.dish -%}
 {%- capture classes -%}dish{% if dish.gone %} dish--gone{% endif %}{%- endcapture -%}
 {%- capture photo -%}{{ dish.photo | prepend: "/assets/menu/" | relative_url }}{%- endcapture -%}
@@ -10,7 +10,6 @@
 <li>
   {% if dish.url %}<a class="{{ classes }}" href="{{ dish.url }}" target="_blank" rel="noopener">{% else %}<div class="{{ classes }}">{% endif %}
     <img src="{{ photo }}.webp" srcset="{{ photo }}-s.webp 264w, {{ photo }}.webp 720w" sizes="{{ sizes }}" alt="{{ dish.alt | escape }}" width="720" height="720" loading="lazy" decoding="async">
-    <span class="dish__no" aria-hidden="true">{{ include.number }}</span>
     <span class="dish__body">
       <span class="dish__line"><span class="dish__name">{{ dish.name }}</span><span class="dish__dots" aria-hidden="true"></span><span class="dish__price">{% if dish.price == nil %}0.00{% else %}{{ dish.price }}{% endif %}</span></span>
       <span class="dish__text">{{ dish.text }}</span>

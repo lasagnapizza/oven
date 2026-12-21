@@ -3,7 +3,7 @@
   Nothing in the scene is drawn. The cloth and the card are photos, and the
   text is printed onto the card. Three things make it print and not an overlay:
   the ink is multiplied into the paper and took unevenly (.ink), its edges are
-  swollen and rough (the #press filter in index.html), and the plastic lies on
+  swollen and rough (the #press filter in _layouts/default.html), and the plastic lies on
   top of it, so glare and scratches cross the letters (.card::after).
 */
 
@@ -63,6 +63,11 @@ a {
 
 a:hover {
   color: #6f120d;
+}
+
+a:focus-visible {
+  outline: 3px solid var(--green);
+  outline-offset: 4px;
 }
 
 .press {
@@ -159,8 +164,8 @@ a:hover {
   pointer-events: none;
 }
 
-/* The mask cuts off whatever sticks out of this box, and the number badges and
-   focus rings do, so the box is grown by a margin they fit inside. */
+/* The mask cuts off whatever sticks out of this box, and the focus rings do,
+   so the box is grown by a margin they fit inside. */
 .ink {
   margin: -14px;
   padding: 14px;
@@ -175,8 +180,10 @@ a:hover {
 .room__caption,
 .rule span,
 .course__note,
-.dish__no,
 .dish__body,
+.kitchen h2,
+.kitchen p,
+.kitchen__foot,
 .foot p {
   filter: url("#press");
 }
@@ -222,7 +229,13 @@ a:hover {
 /* The room */
 
 .room {
+  display: block;
+  color: var(--print);
   margin: clamp(18px, 3vw, 32px) 0 0;
+}
+
+.room figure {
+  margin: 0;
 }
 
 .room__frame {
@@ -249,11 +262,32 @@ a:hover {
 }
 
 .room__caption {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 16px;
   margin-top: 12px;
   font: var(--hand);
   font-size: 16px;
   line-height: 24px;
   text-align: center;
+}
+
+.room__more,
+.kitchen__back {
+  color: var(--red);
+  font: 600 14px/1.5 var(--caps);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+@container (max-width: 800px) {
+  .room__caption {
+    flex-direction: column;
+    align-items: center;
+  }
 }
 
 /* Courses. Three sizes of the same dish: large (a card under its photo),
@@ -296,42 +330,23 @@ a:hover {
 }
 
 .dish {
-  position: relative;
   display: flex;
   align-items: flex-start;
   gap: 16px;
   color: var(--red);
 }
 
-a.dish:focus-visible {
-  outline: 3px solid var(--green);
-  outline-offset: 4px;
+.dish img,
+.kitchen img {
+  border-radius: 6px;
+  box-shadow: 0 0 0 1px rgba(42, 33, 20, 0.35);
 }
 
 .dish img {
   flex: none;
   width: 116px;
   height: 116px;
-  border-radius: 6px;
-  box-shadow: 0 0 0 1px rgba(42, 33, 20, 0.35);
   object-fit: cover;
-}
-
-.dish__no {
-  position: absolute;
-  top: -9px;
-  left: -8px;
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
-  background: var(--red);
-  box-shadow: 0 0 0 3px #fbf6e6;
-  color: #fff8e6;
-  font-family: var(--caps);
-  font-weight: 600;
-  font-size: 16px;
-  line-height: 34px;
-  text-align: center;
 }
 
 .dish__body {
@@ -407,14 +422,6 @@ a.dish:focus-visible {
   aspect-ratio: 1;
 }
 
-.course--large .dish__no {
-  top: -10px;
-  width: 44px;
-  height: 44px;
-  font-size: 20px;
-  line-height: 44px;
-}
-
 .course--large .dish__body {
   gap: 10px;
   padding-top: 0;
@@ -445,13 +452,6 @@ a.dish:focus-visible {
 .course--small .dish img {
   width: 88px;
   height: 88px;
-}
-
-.course--small .dish__no {
-  width: 30px;
-  height: 30px;
-  font-size: 14px;
-  line-height: 30px;
 }
 
 .course--small .dish__body {
@@ -488,16 +488,8 @@ a.dish:focus-visible {
 
 /* On a phone the row is 300px wide: a smaller photo and smaller caps, or the
    price runs past the printed border. The large cards stay two across, so
-   they shrink their type and badge to fit a 135px column. */
+   they shrink their type to fit a 135px column. */
 @container (max-width: 520px) {
-  .course--large .dish__no {
-    top: -9px;
-    width: 34px;
-    height: 34px;
-    font-size: 16px;
-    line-height: 34px;
-  }
-
   .course--large .dish__body {
     gap: 6px;
   }
@@ -545,11 +537,13 @@ a.dish:focus-visible {
   }
 }
 
+.room:hover img.is-on,
 a.dish:hover img {
   animation: flash 0.5s ease-out;
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .room:hover img.is-on,
   a.dish:hover img {
     animation: none;
   }
@@ -583,4 +577,110 @@ a.dish:hover img {
 
 .foot a {
   text-decoration: underline;
+}
+
+/* The kitchen insert uses the menu's photographs and handwriting. */
+
+.kitchen__head {
+  position: relative;
+}
+
+.kitchen__back {
+  position: absolute;
+  z-index: 1;
+  padding: 6px 0;
+  margin-top: -6px;
+}
+
+.kitchen__head h1 {
+  margin: 0;
+}
+
+.kitchen__head span {
+  display: block;
+}
+
+.kitchen__head .head__kind {
+  font: 500 15px/22px var(--caps);
+  letter-spacing: 0.34em;
+}
+
+.kitchen__head .head__name {
+  margin: 6px 0 12px;
+  font-size: min(9.4cqw, 80px);
+}
+
+.kitchen__head .course__note {
+  text-wrap: balance;
+}
+
+.kitchen {
+  display: grid;
+  gap: clamp(26px, 3cqw, 36px);
+  list-style: none;
+  margin: clamp(28px, 3.6cqw, 44px) 0 0;
+  padding: 0;
+}
+
+.kitchen__photo {
+  margin-bottom: 12px;
+}
+
+.kitchen img {
+  width: 100%;
+  height: auto;
+}
+
+.kitchen h2 {
+  margin: 0 0 6px;
+  color: var(--red);
+  font: 600 clamp(20px, 2.15cqw, 26px)/1.2 var(--caps);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.kitchen p {
+  margin: 0;
+  font: var(--hand);
+  font-size: clamp(15px, 1.55cqw, 18px);
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.kitchen p + p {
+  margin-top: 0.55em;
+}
+
+.kitchen__foot {
+  margin-top: 28px;
+  text-align: center;
+  font: 500 16px/1.5 var(--caps);
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+}
+
+@container (min-width: 700px) {
+  /* Each spread pairs a portrait with a landscape. The serving fills the page. */
+  .kitchen {
+    grid-template-columns: 35% 1fr 35%;
+    column-gap: 2.5cqw;
+  }
+
+  .kitchen li:nth-child(2),
+  .kitchen li:nth-child(3) {
+    grid-column: span 2;
+  }
+
+  .kitchen li:last-child {
+    grid-column: 1 / -1;
+    text-align: center;
+  }
+}
+
+@container (max-width: 440px) {
+  .kitchen__back {
+    position: static;
+    display: inline-block;
+    margin-bottom: 6px;
+  }
 }

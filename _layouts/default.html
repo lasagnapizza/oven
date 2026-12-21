@@ -26,6 +26,29 @@
     <script src="{{ "/assets/js/menu.js" | relative_url }}" defer></script>
   </head>
   <body>
-    {{ content }}
+    <div class="cloth" aria-hidden="true"></div>
+
+    <!-- The press: letters come out a little rough at the edge and a little fat, as ink on paper does. -->
+    <svg class="press" width="0" height="0" aria-hidden="true" focusable="false">
+      <filter id="press" color-interpolation-filters="sRGB">
+        <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="3" result="fibre"/>
+        <feDisplacementMap in="SourceGraphic" in2="fibre" scale="1.5" xChannelSelector="R" yChannelSelector="G" result="rough"/>
+        <feGaussianBlur in="rough" stdDeviation="0.4" result="soft"/>
+        <feComponentTransfer in="soft"><feFuncA type="linear" slope="1.5" intercept="-0.12"/></feComponentTransfer>
+      </filter>
+    </svg>
+
+    <main class="table">
+      <div class="wrap">
+        <article class="card">
+          <div class="ink">
+            {{ content }}
+          </div>
+        </article>
+      </div>
+    </main>
+
+    <div class="grain" aria-hidden="true"></div>
+    <div class="flash" aria-hidden="true"></div>
   </body>
 </html>

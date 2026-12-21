@@ -4,63 +4,41 @@ title: "lasagna.pizza"
 description: "No reservations. No waiters. Seat yourself."
 ---
 {%- assign menu = site.data.menu -%}
-<div class="cloth" aria-hidden="true"></div>
+<header class="head">
+  <p class="head__kind">Ristorante</p>
+  <h1 class="head__name">Lasagna Pizza</h1>
+  <p class="head__say">(LUH-ZA-&Ntilde;A) (PEET-SUH)</p>
+</header>
 
-<!-- The press: letters come out a little rough at the edge and a little fat, as ink on paper does. -->
-<svg class="press" width="0" height="0" aria-hidden="true" focusable="false">
-  <filter id="press" color-interpolation-filters="sRGB">
-    <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="3" result="fibre"/>
-    <feDisplacementMap in="SourceGraphic" in2="fibre" scale="1.5" xChannelSelector="R" yChannelSelector="G" result="rough"/>
-    <feGaussianBlur in="rough" stdDeviation="0.4" result="soft"/>
-    <feComponentTransfer in="soft"><feFuncA type="linear" slope="1.5" intercept="-0.12"/></feComponentTransfer>
-  </filter>
-</svg>
+<a class="room" href="{{ '/how-its-made/' | relative_url }}" data-room>
+  <figure>
+    <div class="room__frame">
+      {%- for shot in menu.room %}
+      <img {% if forloop.first %}class="is-on" src{% else %}aria-hidden="true" data-src{% endif %}="{{ shot.photo | prepend: "/assets/menu/" | append: ".webp" | relative_url }}" alt="{{ shot.alt | escape }}" data-caption="{{ shot.caption | escape }}" width="1536" height="1024">
+      {%- endfor %}
+    </div>
+    <figcaption class="room__caption">
+      <span data-caption-text>{{ menu.room.first.caption }}</span>
+      <span class="room__more">How it&rsquo;s made &rarr;</span>
+    </figcaption>
+  </figure>
+</a>
 
-<main class="table">
-  <div class="wrap">
-    <article class="card">
-      <div class="ink">
+{%- for course in menu.courses %}
+<section class="course course--{{ course.size }}">
+  <h2 class="rule"><span>{{ course.title }}</span></h2>
+  <p class="course__note">{{ course.note }}</p>
+  <ol class="dishes">
+    {%- for dish in course.dishes %}
+    {% include dish.html dish=dish size=course.size %}
+    {%- endfor %}
+  </ol>
+</section>
+{%- endfor %}
 
-        <header class="head">
-          <p class="head__kind">Ristorante</p>
-          <h1 class="head__name">Lasagna Pizza</h1>
-          <p class="head__say">(LUH-ZA-&Ntilde;A) (PEET-SUH)</p>
-        </header>
-
-        <figure class="room" data-room>
-          <div class="room__frame">
-            {%- for shot in menu.room %}
-            <img {% if forloop.first %}class="is-on" src{% else %}aria-hidden="true" data-src{% endif %}="{{ shot.photo | prepend: "/assets/menu/" | append: ".webp" | relative_url }}" alt="{{ shot.alt | escape }}" data-caption="{{ shot.caption | escape }}" width="1536" height="1024">
-            {%- endfor %}
-          </div>
-          <figcaption class="room__caption">{{ menu.room.first.caption }}</figcaption>
-        </figure>
-
-        {%- assign number = 0 %}
-        {%- for course in menu.courses %}
-        <section class="course course--{{ course.size }}">
-          <h2 class="rule"><span>{{ course.title }}</span></h2>
-          <p class="course__note">{{ course.note }}</p>
-          <ol class="dishes" start="{{ number | plus: 1 }}">
-            {%- for dish in course.dishes %}
-            {%- assign number = number | plus: 1 %}
-            {% include dish.html dish=dish number=number size=course.size %}
-            {%- endfor %}
-          </ol>
-        </section>
-        {%- endfor %}
-
-        <footer class="foot">
-          <p class="foot__rules">No reservations. No waiters. Seat yourself.</p>
-          <p>Family owned. The family is not here.</p>
-          <p data-clock>The oven is on.</p>
-          <p>Compliments to the chef: <a href="mailto:chef@lasagna.pizza">chef@lasagna.pizza</a></p>
-        </footer>
-
-      </div>
-    </article>
-  </div>
-</main>
-
-<div class="grain" aria-hidden="true"></div>
-<div class="flash" aria-hidden="true"></div>
+<footer class="foot">
+  <p class="foot__rules">No reservations. No waiters. Seat yourself.</p>
+  <p>Family owned. The family is not here.</p>
+  <p data-clock>The oven is on.</p>
+  <p>Compliments to the chef: <a href="mailto:chef@lasagna.pizza">chef@lasagna.pizza</a></p>
+</footer>

@@ -18,7 +18,7 @@
   var room = document.querySelector('[data-room]');
   if (room) {
     var shots = room.querySelectorAll('img');
-    var caption = room.querySelector('figcaption');
+    var caption = room.querySelector('[data-caption-text]');
     var now = 0;
 
     window.addEventListener('load', function () {
