@@ -387,11 +387,12 @@ a.dish:focus-visible {
   text-decoration-thickness: 2px;
 }
 
-/* Large: the photo on top, four across on a desk, two on a tablet or a phone. */
+/* Large: the photo on top, three across on a desk, two on a tablet or a phone. */
 
 .course--large .dishes {
+  --across-gap: clamp(14px, 2.2vw, 24px);
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(22px, 2.6vw, 30px) clamp(14px, 2.2vw, 24px);
+  gap: clamp(22px, 2.6vw, 30px) var(--across-gap);
 }
 
 .course--large .dish {
@@ -469,16 +470,23 @@ a.dish:focus-visible {
   }
 }
 
-@container (min-width: 1040px) {
+/* Two across with an odd number of dishes leaves the last one alone: it sits
+   in the middle of its row, the same width as the others. */
+@container (min-width: 331px) and (max-width: 819px) {
+  .course--large .dishes > li:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: calc(50% - var(--across-gap) / 2);
+  }
+}
+
+@container (min-width: 820px) {
   .course--large .dishes {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
+}
 
-  .course--large .dish__line {
-    font-size: clamp(15px, 1.55cqw, 18px);
-    white-space: nowrap;
-  }
-
+@container (min-width: 1040px) {
   .course--small .dishes {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
