@@ -4,7 +4,21 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta charset="utf-8">
     <title>{{ page.title }}</title><!-- by kinduff -->
+    {%- if page.description %}
+    <meta name="description" content="{{ page.description | escape }}">
+    <meta property="og:title" content="{{ page.title | escape }}">
+    <meta property="og:description" content="{{ page.description | escape }}">
+    <meta property="og:image" content="{{ "/assets/menu/og.jpg" | absolute_url }}">
+    <meta name="twitter:card" content="summary_large_image">
+    {%- endif %}
+    <link rel="icon" type="image/png" href="{{ "/assets/menu/icon.png" | relative_url }}">
+    <link rel="apple-touch-icon" href="{{ "/assets/menu/icon.png" | relative_url }}">
+    <link rel="preload" href="{{ "/assets/fonts/limelight.woff2" | relative_url }}" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="{{ "/assets/fonts/oswald.woff2" | relative_url }}" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="{{ "/assets/fonts/libre-baskerville-italic.woff2" | relative_url }}" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="{{ "/assets/menu/card.webp" | relative_url }}" as="image" type="image/webp">
     <link rel="stylesheet" href="{{ "/assets/css/main.css" | relative_url }}">
+    <script src="{{ "/assets/js/menu.js" | relative_url }}" defer></script>
   </head>
   <body>
     {{ content }}
