@@ -1,10 +1,14 @@
-// Makes the link preview picture (1200x630) from the built site itself, so it always
-// matches the menu: the top of the card on the tablecloth, the title, and the slice.
+// Makes a picture of the top of the menu from the built site itself, so it always matches:
+// the card on the tablecloth, the title, and the slice. Two kinds:
+//
+//   og       the link preview, 1200x630, for assets/menu/og-menu.jpg (the default)
+//   banner   the picture at the top of the GitHub profile, 1700x961, with the caption
+//            under the dining room, for profile/menu.jpg in lasagnapizza/.github
 //
 //   bundle exec jekyll build
 //   (cd _site && python3 -m http.server 8792 --bind 127.0.0.1) &
-//   node _design/menu/tools/og.mjs http://127.0.0.1:8792/ /tmp/og.png
-//   then convert /tmp/og.png to assets/menu/og-menu.jpg
+//   node _design/menu/tools/og.mjs http://127.0.0.1:8792/ /tmp/og.png [og|banner]
+//   then convert /tmp/og.png to a JPEG at quality 84
 //
 // Needs chromium on the PATH and Node 22 or newer. Nothing to install.
 import { spawn } from 'node:child_process';
@@ -12,21 +16,32 @@ import { mkdtempSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
-const [url, out] = process.argv.slice(2);
+const [url, out, kind = 'og'] = process.argv.slice(2);
 const PORT = 9336;
-// A 1000x525 window photographed at 1.2x gives 1200x630 with the type a fifth larger.
-const VIEW = { width: 1000, height: 525, deviceScaleFactor: 1.2, mobile: false };
-// What the preview changes about the page: less cloth above the card, a bigger title,
-// a weaker glare so the name stays readable at thumbnail size, no caption (it would be
-// cut by the bottom edge), and the dining room as a wide strip that keeps the plate in view.
-const CSS = `
+// What both pictures change about the page: less cloth above the card, a bigger title,
+// a weaker glare so the name stays readable at thumbnail size, and the dining room as a
+// wide strip that keeps the plate in view.
+const SHARED = `
   .table { padding-top: 26px; }
   .head__name { font-size: 88px; }
   .card::after { opacity: 0.5; }
-  .room__caption { display: none; }
   .room__frame { aspect-ratio: 4 / 1; }
   .room__frame img { object-position: 50% 76%; }
 `;
+const KINDS = {
+  // A 1000x525 window photographed at 1.2x gives 1200x630 with the type a fifth larger.
+  // No caption: the bottom edge would cut it.
+  og: { view: { width: 1000, height: 525, deviceScaleFactor: 1.2 }, css: SHARED + '.room__caption { display: none; }' },
+  // Forty pixels taller so the caption fits, and stops before the first course. GitHub shows
+  // it 846px wide, so 1.7x keeps it sharp on a dense screen.
+  banner: { view: { width: 1000, height: 565, deviceScaleFactor: 1.7 }, css: SHARED },
+};
+if (!url || !out || !KINDS[kind]) {
+  console.error('usage: og.mjs <url of the built site> <out.png> [og|banner]');
+  process.exit(1);
+}
+const VIEW = { ...KINDS[kind].view, mobile: false };
+const CSS = KINDS[kind].css;
 
 const chrome = spawn('chromium', ['--headless=new', '--no-sandbox', '--hide-scrollbars',
   `--remote-debugging-port=${PORT}`, '--user-data-dir=' + mkdtempSync(join(tmpdir(), 'og-')), 'about:blank'], { stdio: 'ignore' });
