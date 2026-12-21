@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The menu</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Yellowtail&family=Oswald:wght@500;600&family=Libre+Baskerville:ital@0;1&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#a8443b}
+a{color:#9c1f18;text-decoration:none}a:hover{color:#6f120d}
+.cloth{background:#a8443b url(/_blob/2eb6b53200c1d4d6fcfacdd5846733db) center / cover no-repeat}
+.wrap{container-type:inline-size}
+.card{border:1px solid transparent;border-image:url(/_blob/c6b7de4fea4de46050361bb7373318fe) 380 140 540 140 fill / 31.43cqw 11.58cqw 44.67cqw 11.58cqw stretch}
+.ink{mix-blend-mode:multiply;filter:blur(.3px)}
+.grain{background:url(/_blob/6626a0f1ff62dbb8c99c5d931eab5ed3) 0 0 / 192px 192px;mix-blend-mode:overlay;opacity:.3}
+.dish:focus-visible{outline:3px solid #1b5636;outline-offset:4px}
+@keyframes flash{0%{filter:brightness(1.9) contrast(.9)}100%{filter:none}}
+.dish:hover img{animation:flash .5s ease-out}
+.lead{flex:1;min-width:0;height:4px;align-self:center;background-image:radial-gradient(circle,#5b4a2f 1.1px,rgba(91,74,47,0) 1.6px);background-size:8px 4px;background-repeat:repeat-x;background-position:right center}
+.room{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 78%}
+@media (prefers-reduced-motion: reduce){.dish:hover img{animation:none}}
+</style>
+</helmet>
+<div style="position: relative; min-height: 100vh; font-family: 'Libre Baskerville', Georgia, serif; color: #2a2114">
+
+<div class="cloth" aria-hidden="true" style="position: sticky; top: 0; height: 100vh; margin-bottom: -100vh"></div>
+
+<div style="position: relative; box-sizing: border-box; padding: clamp(14px, 5vw, 76px) clamp(8px, 4vw, 48px) clamp(36px, 7vw, 104px)">
+
+<div class="wrap" style="max-width: 1180px; margin: 0 auto">
+
+<div class="card" style="position: relative; box-sizing: border-box; padding: 10.6cqw 10cqw 11cqw; filter: drop-shadow(4px 5px 1px rgba(34, 6, 3, 0.55)) drop-shadow(7px 11px 9px rgba(34, 6, 3, 0.3))">
+<div class="ink">
+
+<header style="text-align: center">
+<p style="margin: 0; font-family: 'Oswald', sans-serif; font-weight: 500; font-size: 14px; line-height: 20px; letter-spacing: 0.5em; text-indent: 0.5em; text-transform: uppercase; color: #1b5636">Ristorante</p>
+<h1 style="margin: 2px 0 0; font-family: 'Yellowtail', cursive; font-weight: 400; font-size: clamp(40px, 11.5cqw, 112px); line-height: 1.05; color: #9c1f18">Lasagna Pizza</h1>
+<p style="margin: 18px 0 0; font-family: 'Oswald', sans-serif; font-weight: 500; font-size: 16px; line-height: 24px; letter-spacing: 0.3em; text-indent: 0.3em; color: #2a2114">(LUH-ZA-&Ntilde;A) (PEET-SUH)</p>
+</header>
+
+<figure data-room style="margin: clamp(18px, 3vw, 32px) 0 0">
+<div style="position: relative; aspect-ratio: 2.1 / 1; border-radius: 6px; overflow: hidden; background: #2b1a12; box-shadow: 0 0 0 1px rgba(42, 33, 20, 0.35)">
+<img class="room" src="/_blob/e05fc9009166573c822b2e92669fd28c" alt="An empty wood-panelled restaurant at night. One table in front, with a single slice on a plate that is pizza on top and lasagna underneath." style="opacity: {{o0}}">
+<img class="room" src="/_blob/ff1ea142849c817146a119d364ded736" alt="" aria-hidden="true" style="opacity: {{o1}}">
+<img class="room" src="/_blob/2c1e7954fff92a364b31ac7639b1f927" alt="" aria-hidden="true" style="opacity: {{o2}}">
+</div>
+<figcaption style="margin-top: 12px; font-style: italic; font-size: 16px; line-height: 24px; text-align: center">{{caption}}</figcaption>
+</figure>
+
+<div style="display: flex; align-items: center; gap: 18px; margin: clamp(26px, 4vw, 44px) 0 24px">
+<span aria-hidden="true" style="flex: 1; height: 0; border-top: 3px double #9c1f18"></span>
+<h2 style="margin: 0; font-family: 'Oswald', sans-serif; font-weight: 600; font-size: 22px; line-height: 28px; letter-spacing: 0.34em; text-indent: 0.34em; text-transform: uppercase; color: #1b5636">Specials</h2>
+<span aria-hidden="true" style="flex: 1; height: 0; border-top: 3px double #9c1f18"></span>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: clamp(18px, 2.2vw, 24px)">
+
+<a class="dish" href="https://github.com/lasagnapizza/tangle" style="position: relative; display: flex; flex-direction: column; gap: 10px">
+<img src="/_blob/60502f0b72132fbe8d134128aaec67d7" alt="A plate holding one single spaghetti noodle coiled in a spiral, one loop of it red, the end running off the plate" style="display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 6px; box-shadow: 0 0 0 1px rgba(42, 33, 20, 0.35)">
+<span aria-hidden="true" style="position: absolute; top: -10px; left: -8px; width: 44px; height: 44px; border-radius: 50%; background: #9c1f18; color: #fff8e6; font-family: 'Oswald', sans-serif; font-weight: 600; font-size: 20px; line-height: 44px; text-align: center; box-shadow: 0 0 0 3px #fbf6e6">1</span>
+<span style="display: flex; align-items: baseline; gap: 8px; font-family: 'Oswald', sans-serif; font-weight: 600; font-size: 18px; line-height: 26px; letter-spacing: 0.04em; text-transform: uppercase; white-space: nowrap"><span>Tangle Browser</span><span class="lead" aria-hidden="true"></span><span style="color: #2a2114">0.00</span></span>
+<span style="font-style: italic; font-size: 15px; line-height: 23px; color: #2a2114">One noodle, never cut. It knows how it got to your plate.</span>
+</a>
+
+<a class="dish" href="https://github.com/lasagnapizza/mdreader" style="position: relative; display: flex; flex-direction: column; gap: 10px">
+<img src="/_blob/aa002afebb8ddc1f7f926440b015765e" alt="A bowl of alphabet soup whose letters float in straight even rows like lines of text" style="display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 6px; box-shadow: 0 0 0 1px rgba(42, 33, 20, 0.35)">
+<span aria-hidden="true" style="position: absolute; top: -10px; left: -8px; width: 44px; height: 44px; border-radius: 50%; background: #9c1f18; color: #fff8e6; font-family: 'Oswald', sans-serif; font-weight: 600; font-size: 20px; line-height: 44px; text-align: center; box-shadow: 0 0 0 3px #fbf6e6">2</span>
+<span style="display: flex; align-items: baseline; gap: 8px; font-family: 'Oswald', sans-serif; font-weight: 600; font-size: 18px; line-height: 26px; letter-spacing: 0.04em; text-transform: uppercase; white-space: nowrap"><span>Markdown Reader</span><span class="lead" aria-hidden="true"></span><span style="color: #2a2114">0.00</span></span>
+<span style="font-style: italic; font-size: 15px; line-height: 23px; color: #2a2114">Alphabet soup, already in order. Not for stirring. You open it, you read it.</span>
+</a>
+
+<a class="dish" href="https://paste.lasagna.pizza" style="position: relative; display: flex; flex-direction: column; gap: 10px">
+<img src="/_blob/36b266f0d2a45829b5bf1de68ebe1686" alt="A plate holding a flat, perfectly rectangular sheet of tomato paste with one basil leaf in its centre" style="display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 6px; box-shadow: 0 0 0 1px rgba(42, 33, 20, 0.35)">
+<span aria-hidden="true" style="position: absolute; top: -10px; left: -8px; width: 44px; height: 44px; border-radius: 50%; background: #9c1f18; color: #fff8e6; font-family: 'Oswald', sans-serif; font-weight: 600; font-size: 20px; line-height: 44px; text-align: center; box-shadow: 0 0 0 3px #fbf6e6">3</span>
+<span style="display: flex; align-items: baseline; gap: 8px; font-family: 'Oswald', sans-serif; font-weight: 600; font-size: 18px; line-height: 26px; letter-spacing: 0.04em; text-transform: uppercase; white-space: nowrap"><span>Paste</span><span class="lead" aria-hidden="true"></span><span style="color: #2a2114">0.00</span></span>
+<span style="font-style: italic; font-size: 15px; line-height: 23px; color: #2a2114">Like pastebin, but it renders. Served flat.</span>
+</a>
+
+<a class="dish" href="https://quotes.lasagna.pizza" style="position: relative; display: flex; flex-direction: column; gap: 10px">
+<img src="/_blob/61daf09a42fc3e84efc48b4c8b48e69f" alt="A cracked fortune cookie on a plate with a blank paper slip far too long, trailing off the table" style="display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 6px; box-shadow: 0 0 0 1px rgba(42, 33, 20, 0.35)">
+<span aria-hidden="true" style="position: absolute; top: -10px; left: -8px; width: 44px; height: 44px; border-radius: 50%; background: #9c1f18; color: #fff8e6; font-family: 'Oswald', sans-serif; font-weight: 600; font-size: 20px; line-height: 44px; text-align: center; box-shadow: 0 0 0 3px #fbf6e6">4</span>
+<span style="display: flex; align-items: baseline; gap: 8px; font-family: 'Oswald', sans-serif; font-weight: 600; font-size: 18px; line-height: 26px; letter-spacing: 0.04em; text-transform: uppercase; white-space: nowrap"><span>Quotes</span><span class="lead" aria-hidden="true"></span><span style="color: #2a2114">0.00</span></span>
+<span style="font-style: italic; font-size: 15px; line-height: 23px; color: #2a2114">One cookie. Public and fast. It does not ask who you are.</span>
+</a>
+
+</div>
+
+<div style="display: flex; align-items: center; gap: 18px; margin: clamp(30px, 4.5vw, 52px) 0 24px">
+<span aria-hidden="true" style="flex: 1; height: 0; border-top: 3px double #9c1f18"></span>
+<h2 style="margin: 0; font-family: 'Oswald', sans-serif; font-weight: 600; font-size: 22px; line-height: 28px; letter-spacing: 0.34em; text-indent: 0.34em; text-transform: uppercase; color: #1b5636">Also served</h2>
+<span aria-hidden="true" style="flex: 1; height: 0; border-top: 3px double #9c1f18"></span>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); column-gap: clamp(28px, 5vw, 56px); row-gap: 22px">
+
+<a class="dish" href="https://chat.lasagna.pizza" style="position: relative; display: flex; align-items: flex-start; gap: 16px">
+<img src="/_blob/69841b7998c197f83b7990a9e6d84138" alt="Two paper cups on a plate joined by a string, like a tin can telephone" style="display: block; flex: none; width: 116px; height: 116px; object-fit: cover; border-radius: 6px; box-shadow: 0 0 0 1px rgba(42, 33, 20, 0.35)">
+<span aria-hidden="true" style="position: absolute; top: -9px; left: -8px; width: 34px; height: 34px; border-radius: 50%; background: #9c1f18; color: #fff8e6; font-family: 'Oswald', sans-serif; font-weight: 600; font-size: 16px; line-height: 34px; text-align: center; box-shadow: 0 0 0 3px #fbf6e6">5</span>
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; padding-top: 6px">
+<span style="display: flex; align-items: baseline; gap: 8px; font-family: 'Oswald', sans-serif; font-weight: 600; font-size: 21px; line-height: 26px; letter-spacing: 0.06em; text-transform: uppercase"><span>Chat</span><span class="lead" aria-hidden="true"></span><span style="color: #2a2114">0.00</span></span>
+<span style="font-style: italic; font-size: 15px; line-height: 23px; color: #2a2114">Table talk. Just type. The room hears it in real time. Behave.</span>
+</span>
+</a>
+
+<a class="dish" href="https://github.com/lasagnapizza/journal-cli" style="position: relative; display: flex; align-items: flex-start; gap: 16px">
+<img src="/_blob/bdff79fd66031cd232e7fe8920402a3b" alt="One breadstick standing upright by itself in the middle of an empty plate" style="display: block; flex: none; width: 116px; height: 116px; object-fit: cover; border-radius: 6px; box-shadow: 0 0 0 1px rgba(42, 33, 20, 0.35)">
+<span aria-hidden="true" style="position: absolute; top: -9px; left: -8px; width: 34px; height: 34px; border-radius: 50%; background: #9c1f18; color: #fff8e6; font-family: 'Oswald', sans-serif; font-weight: 600; font-size: 16px; line-height: 34px; text-align: center; box-shadow: 0 0 0 3px #fbf6e6">6</span>
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; padding-top: 6px">
+<span style="display: flex; align-items: baseline; gap: 8px; font-family: 'Oswald', sans-serif; font-weight: 600; font-size: 21px; line-height: 26px; letter-spacing: 0.06em; text-transform: uppercase"><span>Journal</span><span class="lead" aria-hidden="true"></span><span style="color: #2a2114">0.00</span></span>
+<span style="font-style: italic; font-size: 15px; line-height: 23px; color: #2a2114">When you sit down, the cursor is already blinking.</span>
+</span>
+</a>
+
+<a class="dish" href="https://github.com/lasagnapizza/lazystash" style="position: relative; display: flex; align-items: flex-start; gap: 16px">
+<img src="/_blob/4242adef8c4ae60fb8d0cef5ab3432d7" alt="A square stack of four identical foil parcels on a plate, each with a blank tape label" style="display: block; flex: none; width: 116px; height: 116px; object-fit: cover; border-radius: 6px; box-shadow: 0 0 0 1px rgba(42, 33, 20, 0.35)">
+<span aria-hidden="true" style="position: absolute; top: -9px; left: -8px; width: 34px; height: 34px; border-radius: 50%; background: #9c1f18; color: #fff8e6; font-family: 'Oswald', sans-serif; font-weight: 600; font-size: 16px; line-height: 34px; text-align: center; box-shadow: 0 0 0 3px #fbf6e6">7</span>
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; padding-top: 6px">
+<span style="display: flex; align-items: baseline; gap: 8px; font-family: 'Oswald', sans-serif; font-weight: 600; font-size: 21px; line-height: 26px; letter-spacing: 0.06em; text-transform: uppercase"><span>Lazystash</span><span class="lead" aria-hidden="true"></span><span style="color: #2a2114">0.00</span></span>
+<span style="font-style: italic; font-size: 15px; line-height: 23px; color: #2a2114">Your Git stashes, wrapped and labelled. Yours, from earlier.</span>
+</span>
+</a>
+
+<a class="dish" href="https://github.com/lasagnapizza/claude-hr" style="position: relative; display: flex; align-items: flex-start; gap: 16px">
+<img src="/_blob/06e84f00d1871784f5a5616db8221fc2" alt="A service bell sitting in the middle of a plate" style="display: block; flex: none; width: 116px; height: 116px; object-fit: cover; border-radius: 6px; box-shadow: 0 0 0 1px rgba(42, 33, 20, 0.35)">
+<span aria-hidden="true" style="position: absolute; top: -9px; left: -8px; width: 34px; height: 34px; border-radius: 50%; background: #9c1f18; color: #fff8e6; font-family: 'Oswald', sans-serif; font-weight: 600; font-size: 16px; line-height: 34px; text-align: center; box-shadow: 0 0 0 3px #fbf6e6">8</span>
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; padding-top: 6px">
+<span style="display: flex; align-items: baseline; gap: 8px; font-family: 'Oswald', sans-serif; font-weight: 600; font-size: 21px; line-height: 26px; letter-spacing: 0.06em; text-transform: uppercase"><span>Human Resources</span><span class="lead" aria-hidden="true"></span><span style="color: #2a2114">0.00</span></span>
+<span style="font-style: italic; font-size: 15px; line-height: 23px; color: #2a2114">For complaints about the service. A grievance procedure for the machine.</span>
+</span>
+</a>
+
+<a class="dish" href="https://lethal.lasagna.pizza" style="position: relative; display: flex; align-items: flex-start; gap: 16px">
+<img src="/_blob/d09e109535af60608cde37917e67f28c" alt="A plate turned upside down on the tablecloth with a knife and fork laid on top" style="display: block; flex: none; width: 116px; height: 116px; object-fit: cover; border-radius: 6px; box-shadow: 0 0 0 1px rgba(42, 33, 20, 0.35)">
+<span aria-hidden="true" style="position: absolute; top: -9px; left: -8px; width: 34px; height: 34px; border-radius: 50%; background: #9c1f18; color: #fff8e6; font-family: 'Oswald', sans-serif; font-weight: 600; font-size: 16px; line-height: 34px; text-align: center; box-shadow: 0 0 0 3px #fbf6e6">9</span>
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; padding-top: 6px">
+<span style="display: flex; align-items: baseline; gap: 8px; font-family: 'Oswald', sans-serif; font-weight: 600; font-size: 21px; line-height: 26px; letter-spacing: 0.06em; text-transform: uppercase"><span style="text-decoration: line-through; text-decoration-thickness: 2px">Lethal</span><span class="lead" aria-hidden="true"></span><span style="color: #2a2114">86&rsquo;d</span></span>
+<span style="font-style: italic; font-size: 15px; line-height: 23px; color: #2a2114">No longer served. The door still opens.</span>
+</span>
+</a>
+
+<div style="position: relative; display: flex; align-items: flex-start; gap: 16px">
+<img class="plate" src="/_blob/cfd51872a5029816da87ae8d2b3a6cec" alt="A chef's hat left standing on an empty plate" style="display: block; flex: none; width: 116px; height: 116px; object-fit: cover; border-radius: 6px; box-shadow: 0 0 0 1px rgba(42, 33, 20, 0.35)">
+<span aria-hidden="true" style="position: absolute; top: -9px; left: -8px; width: 34px; height: 34px; border-radius: 50%; background: #9c1f18; color: #fff8e6; font-family: 'Oswald', sans-serif; font-weight: 600; font-size: 16px; line-height: 34px; text-align: center; box-shadow: 0 0 0 3px #fbf6e6">10</span>
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; padding-top: 6px">
+<span style="display: flex; align-items: baseline; gap: 8px; font-family: 'Oswald', sans-serif; font-weight: 600; font-size: 21px; line-height: 26px; letter-spacing: 0.06em; text-transform: uppercase; color: #9c1f18"><span>The Chef</span><span class="lead" aria-hidden="true"></span><span style="color: #2a2114">&nbsp;</span></span>
+<span style="font-style: italic; font-size: 15px; line-height: 23px; color: #2a2114">Not on the premises.</span>
+</span>
+</div>
+
+</div>
+
+<footer style="margin-top: clamp(28px, 4vw, 46px); padding-top: 22px; border-top: 3px double #9c1f18; text-align: center; font-size: 15px; line-height: 26px">
+<p style="margin: 0; font-family: 'Oswald', sans-serif; font-weight: 500; font-size: 15px; letter-spacing: 0.26em; text-indent: 0.26em; text-transform: uppercase; color: #1b5636">No reservations. No waiters. Seat yourself.</p>
+<p style="margin: 6px 0 0; font-style: italic">Family owned. The family is not here.</p>
+<p style="margin: 0; font-style: italic">You were seated at {{seated}}. It is {{clock}} and the oven is on.</p>
+<p style="margin: 0; font-style: italic">The kitchen keeps <a href="https://www.youtube.com/watch?v=qkP2F7kWn7A" style="text-decoration: underline">a tape</a>. You may ask to see it.</p>
+</footer>
+
+</div>
+
+</div>
+</div>
+</div>
+
+<div class="grain" aria-hidden="true" style="position: sticky; bottom: 0; height: 100vh; margin-top: -100vh; pointer-events: none"></div>
+
+<div aria-hidden="true" style="position: sticky; bottom: 0; height: 100vh; margin-top: -100vh; background-image: radial-gradient(ellipse 78% 72% at 50% 46%, rgba(40, 36, 10, 0) 55%, rgba(40, 36, 10, 0.24) 100%); mix-blend-mode: multiply; pointer-events: none"></div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":2240}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { now: Date.now(), since: Date.now(), room: 0 };
+  }
+  componentDidMount() {
+    this.timer = setInterval(() => this.setState({ now: Date.now() }), 20000);
+    // The room changes only while nobody is looking: when its photo is scrolled away, or the tab is left.
+    this.turn = () => this.setState({ room: Math.min(this.state.room + 1, 2) });
+    this.onHide = () => { if (document.hidden) this.turn(); };
+    document.addEventListener('visibilitychange', this.onHide);
+    const el = document.querySelector('[data-room]');
+    if (el && 'IntersectionObserver' in window) {
+      let seen = false;
+      this.io = new IntersectionObserver(([e]) => {
+        if (e.isIntersecting) seen = true;
+        else if (seen) { seen = false; this.turn(); }
+      });
+      this.io.observe(el);
+    }
+  }
+  componentWillUnmount() {
+    clearInterval(this.timer);
+    document.removeEventListener('visibilitychange', this.onHide);
+    if (this.io) this.io.disconnect();
+  }
+  renderVals() {
+    const hm = (t) => { const d = new Date(t); return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); };
+    const room = this.state.room;
+    const caption = [
+      'Your table is ready. It has been ready for some time.',
+      'Your chair has been pulled out for you.',
+      'Everyone is glad you came back.',
+    ][room];
+    return { clock: hm(this.state.now), seated: hm(this.state.since), caption, o0: room === 0 ? 1 : 0, o1: room === 1 ? 1 : 0, o2: room === 2 ? 1 : 0 };
+  }
+}
+</script>
+</body>
+</html>
