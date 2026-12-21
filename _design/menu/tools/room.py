@@ -19,6 +19,9 @@ one, they would not: two thirds of the pixels that are the same come out differe
 of the whole room would flicker when the photos swap. So in <assets> room.webp is the whole first
 photo, and room2.webp is clear except for what changed, to be laid over it.
 
+icon.png, the icon in the browser tab and on a phone's home screen, is the plate cut out of the
+first photo, so it is written here too.
+
 Needs numpy, opencv (cv2) and cwebp.
 """
 import os
@@ -33,6 +36,7 @@ EDGE = (525, 659, 1065, 665)      # the far edge of the front table: a line from
 CLOSE = (406, 512, 1174, 1024)    # the close-up around the plate, sent at twice the size
 WIDE = (214, 200, 1366, 968)      # the close-up around the chair, sent at one and a third
 PLATE = (590, 600, 990, 900)      # where the slice may change the photo
+ICON = (627, 624, 332)            # the square around the plate that is the site's icon: x, y, size
 CHAIR = (560, 380, 1060, 672)     # where the chair stands, pushed in
 AISLE = (330, 340, 1120, 672)     # where it may stand, pulled out
 
@@ -163,6 +167,8 @@ if __name__ == "__main__":
     for n, f in zip(names, frames):
         cv2.imwrite(os.path.join(photos, n + ".jpg"), f, [cv2.IMWRITE_JPEG_QUALITY, 92])
     print(names[0] + ".webp", webp(frames[0], os.path.join(assets, names[0] + ".webp")), "bytes, the whole photo")
+    x, y, size = ICON
+    cv2.imwrite(os.path.join(assets, "icon.png"), cv2.resize(frames[0][y:y + size, x:x + size], (192, 192), interpolation=cv2.INTER_AREA))
     for n, before, after in zip(names[1:], frames, frames[1:]):
         d = differs(before, after)
         size = webp(layer(before, after), os.path.join(assets, n + ".webp"))
