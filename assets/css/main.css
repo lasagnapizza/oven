@@ -387,10 +387,11 @@ a.dish:focus-visible {
   text-decoration-thickness: 2px;
 }
 
-/* Large: the photo on top, four across on a desk, two on a tablet. */
+/* Large: the photo on top, four across on a desk, two on a tablet or a phone. */
 
 .course--large .dishes {
-  gap: clamp(22px, 2.6vw, 30px) clamp(18px, 2.2vw, 24px);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(22px, 2.6vw, 30px) clamp(14px, 2.2vw, 24px);
 }
 
 .course--large .dish {
@@ -463,7 +464,6 @@ a.dish:focus-visible {
 }
 
 @container (min-width: 600px) {
-  .course--large .dishes,
   .course--small .dishes {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -485,8 +485,32 @@ a.dish:focus-visible {
 }
 
 /* On a phone the row is 300px wide: a smaller photo and smaller caps, or the
-   price runs past the printed border. */
+   price runs past the printed border. The large cards stay two across, so
+   they shrink their type and badge to fit a 135px column. */
 @container (max-width: 520px) {
+  .course--large .dish__no {
+    top: -9px;
+    width: 34px;
+    height: 34px;
+    font-size: 16px;
+    line-height: 34px;
+  }
+
+  .course--large .dish__body {
+    gap: 6px;
+  }
+
+  .course--large .dish__line {
+    gap: 6px;
+    font-size: 15px;
+    line-height: 20px;
+  }
+
+  .course--large .dish__text {
+    font-size: 14px;
+    line-height: 21px;
+  }
+
   .course--medium .dish {
     gap: 12px;
   }
@@ -498,6 +522,12 @@ a.dish:focus-visible {
 
   .course--medium .dish__line {
     font-size: 19px;
+  }
+}
+
+@container (max-width: 330px) {
+  .course--large .dishes {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
