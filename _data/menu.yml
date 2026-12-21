@@ -1,8 +1,11 @@
-# The menu. A dish is a project, and its course says where the project lives:
+# The menu. A dish is a project. The course it sits in is the house's choice:
 #
-#   Primi     it has a domain of its own
-#   Secondi   it is on a lasagna.pizza subdomain
-#   Contorni  it is only a repo
+#   Primi     the ones to show first
+#   Secondi   the smaller ones
+#   Contorni  the ones that are only a repo
+#
+# What is printed on the page stays in the voice of a menu. A note under a course
+# never says where a project lives or how it is hosted.
 #
 # Each dish: name, url, photo (a file in assets/menu, without extension), alt, text.
 # Optional: price (reads 0.00 when left out; M.P. for the ones that cost money),
@@ -25,9 +28,14 @@ room:
 
 courses:
   - title: Primi
-    note: Each has an address of its own.
+    note: First to the table. Nobody carries them.
     size: large
     dishes:
+      - name: Tangle Browser
+        url: https://tangle.lasagna.pizza
+        photo: tangle
+        alt: A plate holding one single spaghetti noodle coiled in a spiral, one loop of it red, the end running off the plate
+        text: One noodle, never cut. It knows how it got to your plate.
       - name: Siesta
         url: https://usesiesta.com
         photo: siesta
@@ -51,26 +59,26 @@ courses:
         alt: A receipt spike standing in the middle of a plate with a thick stack of blank slips on it
         text: Point of sale for shops that carry many brands. It answers in Spanish.
         price: M.P.
-      - name: Dog API
-        url: https://dogapi.dog
-        photo: dog
-        alt: A place setting with a fork, a knife and a napkin, and a steel dog bowl full of kibble where the plate should be
-        text: Dog breeds and dog facts, as JSON. No key. Served in a bowl.
       - name: Cloud IP Ranges
         url: https://cloud-ip-ranges.com
         photo: cloud
         alt: A meringue shaped like a cloud on a plate, with a ruler laid beside it
         text: The IP ranges of the big clouds, kept up to date. As txt, csv or json.
-      - name: Gemfile RSS
-        url: https://gemfile-rss.com
-        photo: gems
-        alt: Red gem-shaped candies in a straight row on a plate, the last one still in its wrapper
-        text: Hand it your Gemfile.lock. It tells you when a gem changes.
-      - name: Bramwell Reviews
-        url: https://bramwellreviews.com
-        photo: bramwell
-        alt: Four star-shaped cookies in a row on a plate, and half of a fifth
-        text: Lyle Bramwell reviews digital products. He does not round up.
+      - name: Dog API
+        url: https://dogapi.dog
+        photo: dog
+        alt: A place setting with a fork, a knife and a napkin, and a steel dog bowl full of kibble where the plate should be
+        text: Dog breeds and dog facts, as JSON. No key. Served in a bowl.
+      - name: Mood
+        url: https://mood.lasagna.pizza
+        photo: mood
+        alt: Sugar cubes on a plate in a tidy grid like a calendar, each a different pale colour
+        text: One small square a day, the colour of how you feel.
+      - name: Beats
+        url: https://beats.lasagna.pizza
+        photo: beats
+        alt: Olives on a plate set out on a four by four grid with gaps, like the steps of a drum machine
+        text: A pocket drum machine. Sixteen steps. Share the beat.
 
   - title: Secondi
     note: Made and served in the house.
@@ -96,26 +104,11 @@ courses:
         photo: journal
         alt: One breadstick standing upright by itself in the middle of an empty plate
         text: When you sit down, the cursor is already blinking.
-      - name: Mood
-        url: https://mood.lasagna.pizza
-        photo: mood
-        alt: Sugar cubes on a plate in a tidy grid like a calendar, each a different pale colour
-        text: One small square a day, the colour of how you feel.
-      - name: Beats
-        url: https://beats.lasagna.pizza
-        photo: beats
-        alt: Olives on a plate set out on a four by four grid with gaps, like the steps of a drum machine
-        text: A pocket drum machine. Sixteen steps. Share the beat.
 
   - title: Contorni
     note: To take away. Some assembly required.
     size: small
     dishes:
-      - name: Tangle Browser
-        url: https://github.com/lasagnapizza/tangle
-        photo: tangle
-        alt: A plate holding one single spaghetti noodle coiled in a spiral, one loop of it red, the end running off the plate
-        text: One noodle, never cut. It knows how it got to your plate.
       - name: Markdown Reader
         url: https://github.com/lasagnapizza/mdreader
         photo: reader
