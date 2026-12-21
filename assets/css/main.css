@@ -537,13 +537,13 @@ a:focus-visible {
   }
 }
 
-.room:hover img.is-on,
+.room:hover .room__frame,
 a.dish:hover img {
   animation: flash 0.5s ease-out;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .room:hover img.is-on,
+  .room:hover .room__frame,
   a.dish:hover img {
     animation: none;
   }

@@ -14,17 +14,16 @@
 # A new dish photo: same wording as _design/menu/tools/gen4.py, then two webp files,
 # 720px as <photo>.webp and 264px as <photo>-s.webp.
 
-# The dining room. It moves on to the next photo each time nobody is looking.
+# The dining room. One thing in it changes, once, when the flash goes off (point at the photo)
+# or the tab is left. The first photo is the whole room. The second is clear except for what
+# changed, and is laid over the first: _design/menu/tools/room.py makes both.
 room:
   - photo: room
-    alt: An empty wood-panelled restaurant at night. One table in front, with a single slice on a plate that is pizza on top and lasagna underneath.
+    alt: An empty wood-panelled restaurant at night. One table in front, with a single tall slice on a plate that is pepperoni pizza on top and layers of lasagna underneath.
     caption: Your table is ready. It has been ready for some time.
   - photo: room2
-    alt: The same empty restaurant. The chair at the front table has been turned to face you and pulled out.
+    alt: The same empty restaurant. The chair at the front table has been pulled out and turned towards you.
     caption: Your chair has been pulled out for you.
-  - photo: room3
-    alt: The same empty restaurant. Every chair in the room now faces you.
-    caption: Everyone is glad you came back.
 
 courses:
   - title: Primi
