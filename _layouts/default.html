@@ -8,7 +8,12 @@
     <meta name="description" content="{{ page.description | escape }}">
     <meta property="og:title" content="{{ page.title | escape }}">
     <meta property="og:description" content="{{ page.description | escape }}">
-    <meta property="og:image" content="{{ "/assets/menu/og.jpg" | absolute_url }}">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="{{ page.url | absolute_url }}">
+    <meta property="og:image" content="{{ "/assets/menu/og-menu.jpg" | absolute_url }}">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="A laminated menu on a checkered tablecloth. It reads Ristorante Lasagna Pizza, above a photo of an empty dining room with one slice on a plate.">
     <meta name="twitter:card" content="summary_large_image">
     {%- endif %}
     <link rel="icon" type="image/png" href="{{ "/assets/menu/icon.png" | relative_url }}">
