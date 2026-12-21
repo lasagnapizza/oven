@@ -684,3 +684,46 @@ a.dish:hover img {
     margin-bottom: 6px;
   }
 }
+
+/* On a desk everything is set at 85%: a smaller card with more cloth around it.
+   Phones and tablets keep the full size, and so do the link previews, which are
+   photographed in a 1000px window.
+
+   Only the print is zoomed. The card is measured in cqw and follows its narrower
+   wrap by itself, and it has to stay outside the zoom: inside one, Firefox draws
+   a border-image too large and Safari shrinks a cqw twice. Under the zoom the
+   browsers do not agree on what 1cqw is either, so the sizes that used it are
+   spelled out, at what they come to on a full card. */
+
+@media (min-width: 1024px) {
+  .table {
+    --desk: 0.85;
+    padding: min(5vw, var(--desk) * 76px) calc(var(--desk) * 48px) min(7vw, var(--desk) * 104px);
+  }
+
+  .wrap {
+    max-width: calc(var(--desk) * 1180px);
+  }
+
+  .ink {
+    zoom: var(--desk);
+  }
+
+  .head__name,
+  .kitchen__head .head__name {
+    font-size: 80px;
+  }
+
+  .kitchen {
+    gap: 35px 3.125%;
+    margin-top: 42px;
+  }
+
+  .kitchen h2 {
+    font-size: 25px;
+  }
+
+  .kitchen p {
+    font-size: 18px;
+  }
+}
