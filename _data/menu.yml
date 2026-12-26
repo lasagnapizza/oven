@@ -12,6 +12,8 @@
 # Optional: price (reads 0.00 when left out; M.P. for the ones that cost money),
 # gone: true (the name is struck through). A dish without a url is printed but is not a link.
 #
+# A new dish goes first in its course.
+#
 # A new dish photo: same wording as _design/menu/tools/gen7.py, then two webp files,
 # 720px as <photo>.webp and 264px as <photo>-s.webp.
 
@@ -31,6 +33,11 @@ courses:
     note: First to the table. Nobody carries them.
     size: large
     dishes:
+      - name: Paws Up!
+        url: https://playpawsup.com
+        photo: paws
+        alt: An empty plate with a smear of tomato sauce, and cat paw prints in the sauce walking away from it
+        text: Cats steal, dogs chase. What was on this plate is gone. Table for fifty.
       - name: Tangle Browser
         url: https://tangle.lasagna.pizza
         photo: tangle
