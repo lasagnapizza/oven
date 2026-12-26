@@ -9,7 +9,7 @@ It writes, inside that clone:
 
 The picture at the top of the profile, profile/menu.jpg, is made by og.mjs (see there).
 
-GitHub strips styles from a README, so this is plain HTML tables: Primi three across with
+GitHub strips styles from a README, so this is plain HTML tables: Primi and Dolci three across with
 large photos, then Secondi and Contorni as rows, the way the page prints them. Pictures are
 addressed by their full raw.githubusercontent.com address so they show wherever the README
 is rendered. Needs PyYAML and Pillow.
