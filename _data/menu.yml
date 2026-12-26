@@ -3,6 +3,7 @@
 #   Primi     the ones to show first
 #   Secondi   the smaller ones
 #   Contorni  the ones that are only a repo
+#   Dolci     the video channels, each linked to its YouTube page
 #
 # What is printed on the page stays in the voice of a menu. A note under a course
 # never says where a project lives or how it is hosted.
@@ -11,7 +12,7 @@
 # Optional: price (reads 0.00 when left out; M.P. for the ones that cost money),
 # gone: true (the name is struck through). A dish without a url is printed but is not a link.
 #
-# A new dish photo: same wording as _design/menu/tools/gen4.py, then two webp files,
+# A new dish photo: same wording as _design/menu/tools/gen7.py, then two webp files,
 # 720px as <photo>.webp and 264px as <photo>-s.webp.
 
 # The dining room. One thing in it changes, once, when the flash goes off (point at the photo)
@@ -128,3 +129,23 @@ courses:
         photo: mirror
         alt: A small round mirror lying in the middle of a plate, reflecting the flash
         text: A mirror of Arch Linux that keeps itself in sync.
+
+  - title: Dolci
+    note: Small, sweet, gone in under a minute.
+    size: large
+    dishes:
+      - name: You know what’s really cool?
+        url: https://www.youtube.com/@youknowhatsreallycool
+        photo: cool
+        alt: A single ice cube in the middle of a plate, starting to melt
+        text: One strange fact, told with a straight face.
+      - name: ¿Que la Biblia dice qué?
+        url: https://www.youtube.com/@quelabibliadiceque
+        photo: biblia
+        alt: A cookie in the shape of a fish on a plate, with a gold coin in its mouth
+        text: The odd parts of the good book, told with affection. In Spanish.
+      - name: ¿Sabías que esto pasó?
+        url: https://www.youtube.com/@sabiasquestopaso
+        photo: sabias
+        alt: A small chocolate boot on a plate under a glass dome, like a relic in a museum
+        text: A general gave his own leg a state funeral. It happened. In Spanish.
