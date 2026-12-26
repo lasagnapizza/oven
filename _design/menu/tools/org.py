@@ -60,19 +60,27 @@ def name(dish, number):
 
 
 def grid(dishes, first):
-    """Photo on top, a few across."""
-    out, across = ['<table align="center">'], LARGE["across"]
-    for start in range(0, len(dishes), across):
+    """Photo on top, three across. What does not fill a row of three ends in rows of two."""
+    across, count = LARGE["across"], len(dishes)
+    pairs = {0: 0, 1: 4, 2: 2}[count % across]
+    threes = max(count - pairs, 0)
+    split = [dishes[i:i + across] for i in range(0, threes, across)]
+    split += [dishes[i:i + 2] for i in range(threes, count, 2)]
+    # Rows of two and of three cells fit one table when it is six columns wide.
+    out, number = ['<table align="center">'], first
+    for row in split:
         out.append("  <tr>")
-        for i, dish in enumerate(dishes[start:start + across], first + start):
+        for dish in row:
+            span = 'colspan="%d" ' % (6 // len(row)) if pairs else ""
             out += [
-                '    <td align="center" valign="top" width="%d%%">' % (100 // across),
+                '    <td align="center" valign="top" %swidth="%d%%">' % (span, 100 // len(row)),
                 "      " + photo(dish, LARGE["photo"]) + "<br>",
-                "      " + name(dish, i) + "<br>",
+                "      " + name(dish, number) + "<br>",
                 "      " + esc(dish["text"]) + "<br>",
                 "      <b>" + price(dish) + "</b>",
                 "    </td>",
             ]
+            number += 1
         out.append("  </tr>")
     return out + ["</table>"]
 
