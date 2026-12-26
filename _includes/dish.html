@@ -1,4 +1,8 @@
-{%- comment -%} One dish. Pass: dish, size (large, medium or small: how big its photo is shown). {%- endcomment -%}
+{%- comment -%}
+  One dish. Pass: dish, size (large, medium or small: how big its photo is shown) and row.
+  row is for the end of a large course that does not come out in rows of three: "four" for
+  each dish in a row of four, "pair" for the first of two dishes left at the end.
+{%- endcomment -%}
 {%- assign dish = include.dish -%}
 {%- capture classes -%}dish{% if dish.gone %} dish--gone{% endif %}{%- endcapture -%}
 {%- capture photo -%}{{ dish.photo | prepend: "/assets/menu/" | relative_url }}{%- endcapture -%}
@@ -7,7 +11,8 @@
   {%- when "medium" -%}{%- assign sizes = "116px" -%}
   {%- else -%}{%- assign sizes = "88px" -%}
 {%- endcase -%}
-<li>
+{%- if include.row == "four" -%}{%- assign sizes = "(min-width: 1085px) 186px, (min-width: 892px) 18vw, 37vw" -%}{%- endif -%}
+<li{% if include.row %} class="in-{{ include.row }}"{% endif %}>
   {% if dish.url %}<a class="{{ classes }}" href="{{ dish.url }}" target="_blank" rel="noopener">{% else %}<div class="{{ classes }}">{% endif %}
     <img src="{{ photo }}.webp" srcset="{{ photo }}-s.webp 264w, {{ photo }}.webp 720w" sizes="{{ sizes }}" alt="{{ dish.alt | escape }}" width="720" height="720" loading="lazy" decoding="async">
     <span class="dish__body">

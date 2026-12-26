@@ -29,8 +29,17 @@ description: "No reservations. No waiters. Seat yourself."
   <h2 class="rule"><span>{{ course.title }}</span></h2>
   <p class="course__note">{{ course.note }}</p>
   <ol class="dishes">
+    {%- comment -%} A large course that does not come out in rows of three ends in rows of four. {%- endcomment -%}
+    {%- assign count = course.dishes.size %}
+    {%- assign fours = count | modulo: 3 | times: 4 %}
+    {%- assign threes = count | minus: fours %}
     {%- for dish in course.dishes %}
-    {% include dish.html dish=dish size=course.size %}
+    {%- assign row = nil %}
+    {%- if course.size == "large" %}
+      {%- if threes >= 0 and forloop.index > threes %}{% assign row = "four" %}{% endif %}
+      {%- if threes < 0 and forloop.rindex == 2 %}{% assign row = "pair" %}{% endif %}
+    {%- endif %}
+    {% include dish.html dish=dish size=course.size row=row %}
     {%- endfor %}
   </ol>
 </section>

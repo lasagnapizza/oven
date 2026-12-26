@@ -482,7 +482,21 @@ a:focus-visible {
 
 @container (min-width: 820px) {
   .course--large .dishes {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+
+  .course--large .dishes > li {
+    grid-column: span 4;
+  }
+
+  /* Dishes that do not come out in rows of three end in rows of four, so none is left
+     alone. Five are too few for that: the last two sit in the middle of their row. */
+  .course--large .dishes > .in-four {
+    grid-column: span 3;
+  }
+
+  .course--large .dishes > .in-pair {
+    grid-column: 3 / span 4;
   }
 }
 
