@@ -1,4 +1,4 @@
-"""The desserts: one dish for each video channel. Usage: gen7.py <outdir> [name ...]
+"""The desserts, one for each video channel, and Paws Up!. Usage: gen7.py <outdir> [name ...]
 
 Same wording as gen4.py. Each job is asked for twice, so there is something to choose
 from: <name>-1.jpg and <name>-2.jpg. The one chosen goes to photos/<name>.jpg.
@@ -24,6 +24,11 @@ JOBS = {
     "sabias": "Photograph from a three-quarter angle above of a white oval diner plate on a red and white checkered "
         "tablecloth. On the plate, one small old-fashioned military riding boot made of dark chocolate, standing "
         "upright under a clear glass dome with a glass knob, like a relic in a museum. Nothing else on the plate. ",
+    # Paws Up! Cats steal, dogs chase. The dinner is what was stolen.
+    "paws": PLATE + "The plate fills most of the frame. It has been robbed: the food is gone and only a smear of dark red "
+        "tomato sauce and a few crumbs are left at its left end. Four large, bold cat paw prints in thick dark red tomato "
+        "sauce, each as big as a plum, with one pad and four round toes, walk in a line from the smear across the empty "
+        "white plate to its right rim. The prints are the main subject. No cat, no cutlery, nothing else. ",
 }
 
 def run(name, n, outdir):
